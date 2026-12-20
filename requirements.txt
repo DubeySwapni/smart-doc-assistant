@@ -25,6 +25,7 @@ packaging==26.4
 pydantic==2.14.4
 pydantic_core==2.50.5
 Pygments==2.21.0
+pypdf==7.4.1
 PyYAML==6.0.5
 regex==2026.12.10
 rich==15.0.0

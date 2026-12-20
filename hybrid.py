@@ -1,6 +1,6 @@
 import bm25
 import vector_search
-
+from query_clean import clean_query
 from collections import defaultdict
 
 def rrf(rankings: list[list[int]], k:int =60)-> list[tuple[int,float]]:
@@ -17,9 +17,10 @@ def hybrid_search(query: str, chunks: list[str], first_k: int)->list[tuple[int, 
         return []
     
     n=len(chunks)
-    bm25Hit=bm25.search(query, chunks, n)
+    bm25Hit = bm25.search(clean_query(query), chunks, n)    
     vectorHit= vector_search.search(query,chunks,n)
     bm25Ranking=[chunkIdx for chunkIdx, _ in bm25Hit]
     vectorRanking=[chunkIdx for chunkIdx, _ in vectorHit]
     fused=rrf([bm25Ranking, vectorRanking])
     return fused[:first_k]
+
