@@ -1,12 +1,13 @@
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 from sentence_transformers import SentenceTransformer
+from langchain_core.documents import Document
 
 COLLECTION = "doc_chunks"
 model = SentenceTransformer("all-MiniLM-L6-v2")
 client = QdrantClient(path="qdrant_data")
 
-def build_index(chunks: list[str])->None :
+def build_index(docs: list[Document])->None :
     if client.collection_exists(COLLECTION):
         client.delete_collection(COLLECTION)
 
@@ -17,10 +18,10 @@ def build_index(chunks: list[str])->None :
             distance=Distance.COSINE,
         ),
     )
-    vectors=model.encode(chunks)
+    vectors=model.encode([d.page_content for d in docs])
     points=[
-        PointStruct(id=i,vector=vec.tolist(), payload={"text":chunk})
-        for i,(vec,chunk) in enumerate(zip(vectors,chunks))
+        PointStruct(id=i,vector=vec.tolist(), payload={"text":d.page_content , "page": d.metadata["page"]})
+        for i,(vec,d) in enumerate(zip(vectors,docs))
     ]
     client.upsert(collection_name=COLLECTION,points=points)
 
