@@ -25,4 +25,20 @@ EVAL = [
     {"q": "what is the top level of the data to wisdom pyramid?", "gold": ["Applying knowledge to take the right decision"], "type": "para"},
     {"q": "why shouldn't I fill an absent student's quiz score with the class average?", "gold": ["inventing 14.8 would give credit he never earned"], "type": "para"},
     {"q": "how do I deal with missing values?", "gold": ["Deletion: listwise", "Group-wise (conditional) imputation"], "type": "vague"},
+    {"q": "what is image augmentation and it's requirements?",
+    "gold": ["3.7 image augmentation",
+          "backward mapping + interpolation fills every output pixel",
+          "interpolation (needed when source coordinates are fractional)"],
+     "type": "para"},
+    {"q": "how is data cleaning done?",
+     "gold": ["2.6 data cleaning"],
+    "type": "vague"},
+
+    {"q": "what are the important aspects of data science ethics?",
+    "gold": ["5.1 ethics in data science", "5.2 ethics in collection"],
+     "type": "para"},
+
+    {"q": "explain web scrapping",
+    "gold": ["2.4 web scraping"],
+     "type": "same"},
 ]

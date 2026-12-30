@@ -3,10 +3,12 @@ import vector_store
 from eval_set import EVAL
 from query_clean import clean_query
 from retriever import texts, index
+import reranker
 
-N = 10
-KS = (1, 4, 10)          # 4 = how many chunks the LLM sees
 
+N = 30
+KS = (1, 4, 10, 30)          # 4 = how many chunks the LLM sees
+POOL=30
 
 def norm(s):
     return " ".join(s.split()).lower()
@@ -26,10 +28,15 @@ print("avg relevant chunks per question:",
       round(sum(len(i["relevant"]) for i in EVAL) / len(EVAL), 2))
 EVAL = [item for item in EVAL if item["relevant"]]
 
+def hybrid_pool(q):
+    return [i for i, _ in hybrid.hybrid_search(q, index, POOL)]
+
+
 RETRIEVERS = {
-    "bm25":   lambda q: [i for i, _ in index.search(clean_query(q), N)],
-    "vector": lambda q: [i for i, _ in vector_store.search(q, N)],
-    "hybrid": lambda q: [i for i, _ in hybrid.hybrid_search(q, index, N)],
+    "bm25":          lambda q: [i for i, _ in index.search(clean_query(q), N)],
+    "vector":        lambda q: [i for i, _ in vector_store.search(q, N)],
+    "hybrid":        lambda q: [i for i, _ in hybrid.hybrid_search(q, index, N)],
+    "hybrid+rerank": lambda q: [i for i, _ in reranker.rerank(q, hybrid_pool(q), texts, N)],
 }
 
 
@@ -68,9 +75,12 @@ for name, ranks in results.items():
     print(f"{name:<10}", "  ".join(parts))
 
 print()
-print("hybrid misses at k=4:")
-for item, r in zip(EVAL, results["hybrid"]):
+print("questions outside the top 4 for hybrid+rerank (rank per retriever):")
+for idx, item in enumerate(EVAL):
+    r = results["hybrid+rerank"][idx]
     if r is None or r > 4:
-        print(f"   rank {r}: {item['q']}")
+        print(item["q"])
+        for name in results:
+            print("    ", name, results[name][idx])
 
 vector_store.client.close()
