@@ -14,7 +14,7 @@ SYSTEM = (
     "Cite the sources you use as [1], [2] after each claim. "
     "If the sources do not contain the answer, reply exactly: "
     "\"I can't find this in the document.\" Do not use outside knowledge."
-    "Write plain text only: no LaTeX and no markdown formatting."
+    " Write plain text only: no LaTeX and no markdown formatting."
 )
 
 prompt = ChatPromptTemplate.from_messages([

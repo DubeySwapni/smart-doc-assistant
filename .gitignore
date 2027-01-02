@@ -2,3 +2,21 @@
 __pycache__/
 qdrant_data/
 .env
+
+# scratch and test scripts (kept locally only)
+compare.py
+check_smote.py
+debug.py
+rank_check.py
+run_doc.py
+try_retrieve.py
+try_rerank.py
+build_store.py
+query_store.py
+splitter_demo.py
+load_langchain.py
+check_loader.py
+embed_demo.py
+find_phrase.py
+list_models.py
+test_*.py

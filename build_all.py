@@ -4,9 +4,9 @@ import vector_store
 
 PDF="/Users/swapnidubey/Downloads/DataScience_ExamReady_Notes.pdf"
 
-def build_chunks(path: str= PDF):
-    pages=load_pages(PDF)
-    splitter=RecursiveCharacterTextSplitter(chunk_size=1200, chunk_overlap=200)
+def build_chunks(path: str = PDF, chunk_size: int = 1200, chunk_overlap: int = 200):
+    pages = load_pages(path)
+    splitter = RecursiveCharacterTextSplitter(chunk_size=chunk_size, chunk_overlap=chunk_overlap)
     return splitter.split_documents(pages)
 
 if __name__ == "__main__":
